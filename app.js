@@ -1,10 +1,15 @@
 // Basic State Management
 const state = {
     quotes: new Map(), // quoteId -> { planId, price, details }
-    policies: [], // Array of policy objects
-    claims: new Map(), // claimId -> status
+    policies: JSON.parse(localStorage.getItem('aquaguard.policies') || '[]'), // Array of policy objects
+    claims: new Map(JSON.parse(localStorage.getItem('aquaguard.claims') || '[]')), // claimId -> status
     currentQuote: null
 };
+
+function saveState() {
+    localStorage.setItem('aquaguard.policies', JSON.stringify(state.policies));
+    localStorage.setItem('aquaguard.claims', JSON.stringify([...state.claims]));
+}
 
 // --- Business Logic ---
 
@@ -224,6 +229,7 @@ document.getElementById('claim-form').addEventListener('submit', (e) => {
 
     const claim = simulateClaim(policyId, reason);
     state.claims.set(claim.id, claim);
+    saveState();
     renderClaims();
     showToast(`Claim filed: ${claim.status}`);
     e.target.reset();
@@ -368,6 +374,7 @@ async function registerTools() {
 
                 const claim = simulateClaim(policy_id, reason);
                 state.claims.set(claim.id, claim);
+                saveState();
 
                 // Auto-switch to dashboard to show claim
                 document.getElementById('nav-dashboard').click();
@@ -430,6 +437,7 @@ window.purchasePolicy = (quoteId, planId) => {
         planName: plan.name,
         purchaseDate: new Date().toISOString()
     });
+    saveState();
 
     renderPolicies();
     showToast(`Policy ${policyId} purchased!`);
