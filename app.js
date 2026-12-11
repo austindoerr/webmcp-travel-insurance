@@ -207,11 +207,15 @@ document.getElementById('filter-deductible').addEventListener('change', () => re
 document.getElementById('nav-home').addEventListener('click', () => {
     document.getElementById('main-view').classList.remove('hidden');
     document.getElementById('dashboard-view').classList.add('hidden');
+    document.getElementById('nav-home').classList.add('active');
+    document.getElementById('nav-dashboard').classList.remove('active');
 });
 
 document.getElementById('nav-dashboard').addEventListener('click', () => {
     document.getElementById('main-view').classList.add('hidden');
     document.getElementById('dashboard-view').classList.remove('hidden');
+    document.getElementById('nav-home').classList.remove('active');
+    document.getElementById('nav-dashboard').classList.add('active');
     renderPolicies();
     renderClaims();
 });
