@@ -15,8 +15,12 @@ function loadState(key) {
 }
 
 function saveState() {
-    localStorage.setItem('aquaguard.policies', JSON.stringify(state.policies));
-    localStorage.setItem('aquaguard.claims', JSON.stringify([...state.claims]));
+    try {
+        localStorage.setItem('aquaguard.policies', JSON.stringify(state.policies));
+        localStorage.setItem('aquaguard.claims', JSON.stringify([...state.claims]));
+    } catch (e) {
+        console.warn('Could not save policies and claims:', e);
+    }
 }
 
 // --- Business Logic ---
