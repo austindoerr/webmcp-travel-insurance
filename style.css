@@ -1,6 +1,6 @@
 :root {
     --primary: #06B6D4;
-    --primary-dark: #0891B2;
+    --primary-dark: #0E7490;
     --secondary: #3B82F6;
     --accent: #F472B6;
     --bg-light: #F0FDFA;
@@ -66,14 +66,14 @@ nav button {
 }
 
 nav button:hover, nav button.active {
-    color: var(--primary);
+    color: var(--primary-dark);
 }
 
 /* Hero */
 .hero {
     text-align: center;
     padding: 4rem 1rem;
-    background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
+    background: linear-gradient(135deg, #0E7490 0%, #1D4ED8 100%);
     color: white;
     border-radius: 0 0 2rem 2rem;
     margin-bottom: 2rem;
@@ -114,16 +114,16 @@ nav button:hover, nav button.active {
 input, select, textarea {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #64748B;
     border-radius: 8px;
     font-family: inherit;
     transition: border-color 0.2s;
 }
 
 input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+    border-color: var(--primary-dark);
 }
 
 /* Activities Checkboxes */
@@ -167,10 +167,10 @@ input:focus, select:focus, textarea:focus {
 .btn:hover { opacity: 0.9; }
 .btn:active { transform: scale(0.98); }
 
-.btn-primary { background: var(--primary); color: white; }
-.btn-secondary { background: white; border: 2px solid var(--primary); color: var(--primary); }
-.btn-warning { background: var(--warning); color: white; }
-.btn-success { background: var(--success); color: white; }
+.btn-primary { background: var(--primary-dark); color: white; }
+.btn-secondary { background: white; border: 2px solid var(--primary-dark); color: var(--primary-dark); }
+.btn-warning { background: #B45309; color: white; }
+.btn-success { background: #047857; color: white; }
 
 /* Plans Grid */
 .plans-grid {
@@ -267,14 +267,22 @@ input:focus, select:focus, textarea:focus {
 }
 
 .toggle input {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.toggle input:focus-visible+.slider {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
 }
 
 .slider {
     position: relative;
     width: 48px;
     height: 24px;
-    background-color: #E2E8F0;
+    background-color: #64748B;
     border-radius: 99px;
     transition: 0.2s;
 }
@@ -293,7 +301,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .toggle input:checked+.slider {
-    background-color: var(--primary);
+    background-color: var(--primary-dark);
 }
 
 .toggle input:checked+.slider::before {
