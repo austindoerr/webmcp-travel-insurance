@@ -35,8 +35,21 @@ const PLANS = [
     }
 ];
 
+const DESTINATIONS = ['europe', 'asia', 'americas', 'worldwide'];
+
 // Smart Quoting Engine
 function calculateQuote(destination, days, age, activities) {
+    if (typeof destination !== 'string' || !DESTINATIONS.includes(destination.toLowerCase())) {
+        throw new Error(`Invalid destination. Choose one of: ${DESTINATIONS.join(', ')}.`);
+    }
+    if (!Number.isInteger(days) || days < 1 || days > 365) {
+        throw new Error('Invalid trip duration. Days must be a whole number from 1 to 365.');
+    }
+    if (!Number.isInteger(age) || age < 0 || age > 110) {
+        throw new Error('Invalid traveler age. Age must be a whole number from 0 to 110.');
+    }
+    destination = destination.toLowerCase();
+
     let multiplier = 1.0;
 
     // Age factor
@@ -195,7 +208,12 @@ document.getElementById('quote-form').addEventListener('submit', (e) => {
     const age = parseInt(document.getElementById('age').value);
     const activities = Array.from(document.querySelectorAll('input[name="activities"]:checked')).map(cb => cb.value);
 
-    state.currentQuote = calculateQuote(dest, days, age, activities);
+    try {
+        state.currentQuote = calculateQuote(dest, days, age, activities);
+    } catch (err) {
+        showToast(err.message);
+        return;
+    }
     renderPlans(state.currentQuote);
     showToast('Quote calculated!');
 });
@@ -257,6 +275,8 @@ async function registerTools() {
                 required: ['destination', 'days', 'age']
             },
             execute: async ({ destination, days, age, activities = [] }) => {
+                const quote = calculateQuote(destination, days, age, activities);
+
                 // Sync UI Inputs
                 const destSelect = document.getElementById('destination');
                 const daysInput = document.getElementById('days');
@@ -276,7 +296,6 @@ async function registerTools() {
                     cb.checked = activities.some(a => a.toLowerCase() === cb.value.toLowerCase());
                 });
 
-                const quote = calculateQuote(destination, days, age, activities);
                 state.currentQuote = quote;
 
                 // Update UI context
