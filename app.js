@@ -1,10 +1,18 @@
 // Basic State Management
 const state = {
     quotes: new Map(), // quoteId -> { planId, price, details }
-    policies: JSON.parse(localStorage.getItem('aquaguard.policies') || '[]'), // Array of policy objects
-    claims: new Map(JSON.parse(localStorage.getItem('aquaguard.claims') || '[]')), // claimId -> status
+    policies: loadState('aquaguard.policies'), // Array of policy objects
+    claims: new Map(loadState('aquaguard.claims')), // claimId -> status
     currentQuote: null
 };
+
+function loadState(key) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) || [];
+    } catch (e) {
+        return [];
+    }
+}
 
 function saveState() {
     localStorage.setItem('aquaguard.policies', JSON.stringify(state.policies));
