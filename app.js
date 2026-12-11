@@ -114,7 +114,7 @@ function renderPlans(quoteData = null) {
 
         card.innerHTML = `
             <h3>${plan.name}</h3>
-            <div class="plan-price">$${plan.finalPrice}</div>
+            <div class="plan-price">$${plan.finalPrice.toFixed(2)} <small style="font-size: 1rem; font-weight: 400;">${quoteData ? 'total for trip' : 'per week'}</small></div>
             <ul class="plan-features">
                 ${plan.features.map(f => `<li>${f}</li>`).join('')}
                 <li>Coverage: $${plan.coverage.toLocaleString()}</li>
