@@ -35,8 +35,19 @@ const PLANS = [
     }
 ];
 
+// Quote input limits (same as the form in index.html)
+function quoteInputError(destination, days, age) {
+    if (!['europe', 'asia', 'americas', 'worldwide'].includes(destination)) return 'Destination must be one of: europe, asia, americas, worldwide.';
+    if (!Number.isInteger(days) || days < 1 || days > 365) return 'Trip duration must be a whole number of days from 1 to 365.';
+    if (!Number.isInteger(age) || age < 0 || age > 110) return 'Traveler age must be a whole number from 0 to 110.';
+    return null;
+}
+
 // Smart Quoting Engine
 function calculateQuote(destination, days, age, activities) {
+    const inputError = quoteInputError(destination, days, age);
+    if (inputError) throw new Error(inputError);
+
     let multiplier = 1.0;
 
     // Age factor
@@ -195,6 +206,12 @@ document.getElementById('quote-form').addEventListener('submit', (e) => {
     const age = parseInt(document.getElementById('age').value);
     const activities = Array.from(document.querySelectorAll('input[name="activities"]:checked')).map(cb => cb.value);
 
+    const inputError = quoteInputError(dest, days, age);
+    if (inputError) {
+        showToast(inputError);
+        return;
+    }
+
     state.currentQuote = calculateQuote(dest, days, age, activities);
     renderPlans(state.currentQuote);
     showToast('Quote calculated!');
@@ -257,6 +274,10 @@ async function registerTools() {
                 required: ['destination', 'days', 'age']
             },
             execute: async ({ destination, days, age, activities = [] }) => {
+                destination = String(destination).toLowerCase();
+                const inputError = quoteInputError(destination, days, age);
+                if (inputError) return JSON.stringify({ error: inputError });
+
                 // Sync UI Inputs
                 const destSelect = document.getElementById('destination');
                 const daysInput = document.getElementById('days');
