@@ -53,7 +53,7 @@ function calculateQuote(destination, days, age, activities) {
     multiplier += (selectedHighRisk.length * 0.2); // +20% per high risk activity
 
     // Base calculation
-    const quoteId = 'Q-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+    const quoteId = 'Q-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
 
     const quoteResults = PLANS.map(plan => {
         let price = plan.basePrice * (days / 7) * multiplier; // Normalized to weekly price
@@ -73,7 +73,7 @@ function calculateQuote(destination, days, age, activities) {
 // Claims Simulation
 function simulateClaim(policyId, reason) {
     const isAutoApproved = Math.random() > 0.5;
-    const claimId = 'CLM-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+    const claimId = 'CLM-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
     const status = isAutoApproved ? 'Auto-Approved' : 'Under Review';
     return { id: claimId, status, policyId, reason, date: new Date().toISOString() };
 }
@@ -421,7 +421,7 @@ async function registerTools() {
 // Global helper for purchase (needs to be available globally for inline onclick)
 window.purchasePolicy = (quoteId, planId) => {
     const plan = state.currentQuote.plans.find(p => p.id === planId);
-    const policyId = 'POL-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+    const policyId = 'POL-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
 
     state.policies.push({
         id: policyId,
