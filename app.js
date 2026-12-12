@@ -420,7 +420,11 @@ async function registerTools() {
 
 // Global helper for purchase (needs to be available globally for inline onclick)
 window.purchasePolicy = (quoteId, planId) => {
+    if (!state.currentQuote || state.currentQuote.id !== quoteId) {
+        throw new Error("Quote ID not found or expired.");
+    }
     const plan = state.currentQuote.plans.find(p => p.id === planId);
+    if (!plan) throw new Error("Plan not found.");
     const policyId = 'POL-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
 
     state.policies.push({
