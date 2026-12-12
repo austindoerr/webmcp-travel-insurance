@@ -60,8 +60,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Activities (Select all that apply)</label>
-                        <div class="activities-grid">
+                        <label id="activities-label">Activities (Select all that apply)</label>
+                        <div class="activities-grid" role="group" aria-labelledby="activities-label">
                             <label class="checkbox-card">
                                 <input type="checkbox" name="activities" value="Skiing">
                                 <span>⛷️ Skiing</span>
@@ -147,7 +147,7 @@
         </div>
     </footer>
 
-    <div id="toast-container"></div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
 
     <script src="app.js"></script>
 </body>
