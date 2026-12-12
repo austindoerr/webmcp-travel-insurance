@@ -13,13 +13,13 @@
     <header>
         <div class="container header-content">
             <div class="brand">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M16 2L2 9L16 30L30 9L16 2Z" fill="#06B6D4"/>
                     <path d="M16 2L2 9V16C2 22.5 8.5 28.5 16 30C23.5 28.5 30 22.5 30 16V9L16 2ZM14 22L8 16L10.5 13.5L14 17L21.5 9.5L24 12L14 22Z" fill="white"/>
                 </svg>
                 <span>AquaGuard</span>
             </div>
-            <nav>
+            <nav aria-label="Main">
                 <button id="nav-home" class="active">Get a Quote</button>
                 <button id="nav-dashboard">My Dashboard</button>
             </nav>
@@ -60,8 +60,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Activities (Select all that apply)</label>
-                        <div class="activities-grid">
+                        <label id="activities-label">Activities (Select all that apply)</label>
+                        <div class="activities-grid" role="group" aria-labelledby="activities-label">
                             <label class="checkbox-card">
                                 <input type="checkbox" name="activities" value="Skiing">
                                 <span>⛷️ Skiing</span>
@@ -147,7 +147,7 @@
         </div>
     </footer>
 
-    <div id="toast-container"></div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
 
     <script src="app.js"></script>
 </body>
