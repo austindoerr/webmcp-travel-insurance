@@ -35,8 +35,29 @@ const PLANS = [
     }
 ];
 
+const DESTINATIONS = ['europe', 'asia', 'americas', 'worldwide'];
+
+// Throws a clear error if quote input is invalid
+function validateQuoteInput(destination, days, age, activities) {
+    if (typeof destination !== 'string' || !DESTINATIONS.includes(destination.toLowerCase())) {
+        throw new Error(`Invalid destination: must be one of ${DESTINATIONS.join(', ')}.`);
+    }
+    if (!Number.isInteger(days) || days < 1 || days > 365) {
+        throw new Error('Invalid trip duration: days must be a whole number from 1 to 365.');
+    }
+    if (!Number.isInteger(age) || age < 0 || age > 110) {
+        throw new Error('Invalid age: must be a whole number from 0 to 110.');
+    }
+    if (!Array.isArray(activities) || activities.some(a => typeof a !== 'string')) {
+        throw new Error('Invalid activities: must be a list of activity names.');
+    }
+}
+
 // Smart Quoting Engine
 function calculateQuote(destination, days, age, activities) {
+    validateQuoteInput(destination, days, age, activities);
+    destination = destination.toLowerCase();
+
     let multiplier = 1.0;
 
     // Age factor
@@ -191,11 +212,16 @@ function showToast(message) {
 document.getElementById('quote-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const dest = document.getElementById('destination').value;
-    const days = parseInt(document.getElementById('days').value);
-    const age = parseInt(document.getElementById('age').value);
+    const days = Number(document.getElementById('days').value);
+    const age = Number(document.getElementById('age').value);
     const activities = Array.from(document.querySelectorAll('input[name="activities"]:checked')).map(cb => cb.value);
 
-    state.currentQuote = calculateQuote(dest, days, age, activities);
+    try {
+        state.currentQuote = calculateQuote(dest, days, age, activities);
+    } catch (err) {
+        showToast(err.message);
+        return;
+    }
     renderPlans(state.currentQuote);
     showToast('Quote calculated!');
 });
@@ -257,6 +283,8 @@ async function registerTools() {
                 required: ['destination', 'days', 'age']
             },
             execute: async ({ destination, days, age, activities = [] }) => {
+                validateQuoteInput(destination, days, age, activities);
+
                 // Sync UI Inputs
                 const destSelect = document.getElementById('destination');
                 const daysInput = document.getElementById('days');
