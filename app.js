@@ -79,6 +79,12 @@ function validateQuoteInput(destination, days, age) {
 
 // Claims Simulation
 function simulateClaim(policyId, reason) {
+    const sameClaim = (r) => r.trim().replace(/\s+/g, ' ').toLowerCase();
+    for (const c of state.claims.values()) {
+        if (c.policyId === policyId && sameClaim(c.reason) === sameClaim(reason)) {
+            throw new Error(`This claim was already filed on this policy as ${c.id}.`);
+        }
+    }
     const isAutoApproved = Math.random() > 0.5;
     const claimId = 'CLM-' + Math.random().toString(36).substr(2, 9).toUpperCase();
     const status = isAutoApproved ? 'Auto-Approved' : 'Under Review';
@@ -233,7 +239,13 @@ document.getElementById('claim-form').addEventListener('submit', (e) => {
     const policyId = document.getElementById('claim-policy').value;
     const reason = document.getElementById('claim-reason').value;
 
-    const claim = simulateClaim(policyId, reason);
+    let claim;
+    try {
+        claim = simulateClaim(policyId, reason);
+    } catch (err) {
+        showToast(err.message);
+        return;
+    }
     state.claims.set(claim.id, claim);
     renderClaims();
     showToast(`Claim filed: ${claim.status}`);
