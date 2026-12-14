@@ -219,6 +219,7 @@ document.getElementById('quote-form').addEventListener('submit', (e) => {
 
 document.getElementById('filter-visa').addEventListener('change', () => renderPlans(state.currentQuote));
 document.getElementById('filter-deductible').addEventListener('change', () => renderPlans(state.currentQuote));
+document.querySelectorAll('.toggle input').forEach(cb => cb.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.repeat) cb.click(); }));
 
 // Navigation
 document.getElementById('nav-home').addEventListener('click', () => {
