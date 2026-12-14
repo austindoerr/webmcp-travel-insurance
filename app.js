@@ -70,6 +70,13 @@ function calculateQuote(destination, days, age, activities) {
     };
 }
 
+function validateQuoteInput(destination, days, age) {
+    if (!['europe', 'asia', 'americas', 'worldwide'].includes(destination)) return 'Destination must be europe, asia, americas or worldwide.';
+    if (!Number.isInteger(days) || days < 1 || days > 365) return 'Trip duration must be a whole number of days from 1 to 365.';
+    if (!Number.isInteger(age) || age < 0 || age > 110) return 'Traveler age must be a whole number from 0 to 110.';
+    return null;
+}
+
 // Claims Simulation
 function simulateClaim(policyId, reason) {
     const isAutoApproved = Math.random() > 0.5;
@@ -196,6 +203,9 @@ document.getElementById('quote-form').addEventListener('submit', (e) => {
     const age = parseInt(document.getElementById('age').value);
     const activities = Array.from(document.querySelectorAll('input[name="activities"]:checked')).map(cb => cb.value);
 
+    const error = validateQuoteInput(dest, days, age);
+    if (error) return showToast(error);
+
     state.currentQuote = calculateQuote(dest, days, age, activities);
     renderPlans(state.currentQuote);
     showToast('Quote calculated!');
@@ -258,6 +268,10 @@ async function registerTools() {
                 required: ['destination', 'days', 'age']
             },
             execute: async ({ destination, days, age, activities = [] }) => {
+                destination = String(destination).toLowerCase();
+                const error = validateQuoteInput(destination, days, age);
+                if (error) throw new Error(error);
+
                 // Sync UI Inputs
                 const destSelect = document.getElementById('destination');
                 const daysInput = document.getElementById('days');
